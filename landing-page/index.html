@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ICT Lab — Cantonment Public School &amp; College</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#1a1a1a;background:#fff;line-height:1.6}
+  img{max-width:100%;display:block}
+
+  /* ── NAVBAR ── */
+  .navbar{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid #e5e7eb;padding:0 24px}
+  .navbar-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px}
+  .navbar-brand{font-size:18px;font-weight:700;color:#1e40af;text-decoration:none}
+  .navbar-links{display:flex;gap:24px;list-style:none}
+  .navbar-links a{text-decoration:none;font-size:14px;font-weight:500;color:#444;transition:color .2s}
+  .navbar-links a:hover{color:#2563eb}
+  .menu-toggle{display:none;background:none;border:none;font-size:24px;cursor:pointer;color:#333}
+
+  /* ── HERO ── */
+  .hero{background:linear-gradient(135deg,#1e3a5f 0%,#2563eb 60%,#3b82f6 100%);color:#fff;text-align:center;padding:80px 24px 72px}
+  .hero h1{font-size:clamp(24px,5vw,40px);font-weight:800;margin-bottom:12px}
+  .hero p{font-size:clamp(14px,2.5vw,18px);opacity:.9;max-width:600px;margin:0 auto 28px;line-height:1.6}
+  .hero-btn{display:inline-block;padding:14px 32px;background:#fff;color:#1e3a5f;font-size:16px;font-weight:700;border-radius:10px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+  .hero-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+
+  /* ── SECTION SHARED ── */
+  .section{padding:64px 24px}
+  .section-title{text-align:center;font-size:clamp(22px,4vw,32px);font-weight:700;margin-bottom:8px;color:#1a1a1a}
+  .section-sub{text-align:center;color:#666;font-size:15px;margin-bottom:40px;max-width:600px;margin-left:auto;margin-right:auto}
+  .section:nth-child(even){background:#f8fafc}
+
+  /* ── CAROUSEL ── */
+  .carousel{position:relative;max-width:900px;margin:0 auto;overflow:hidden;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+  .carousel-track{display:flex;transition:transform .5s ease}
+  .carousel-slide{min-width:100%;aspect-ratio:16/7;display:flex;align-items:center;justify-content:center;font-size:clamp(16px,3vw,24px);font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:2px}
+  .carousel-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.85);border:none;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);transition:background .2s;z-index:2}
+  .carousel-btn:hover{background:#fff}
+  .carousel-btn.prev{left:12px}
+  .carousel-btn.next{right:12px}
+  .carousel-dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+  .carousel-dots span{width:10px;height:10px;border-radius:50%;background:#cbd5e1;cursor:pointer;transition:background .2s}
+  .carousel-dots span.active{background:#2563eb}
+
+  /* ── SERVICES ── */
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;max-width:1000px;margin:0 auto}
+  .service-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:28px 24px;text-align:center;transition:transform .2s,box-shadow .2s}
+  .service-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+  .service-icon{font-size:40px;margin-bottom:12px}
+  .service-card h3{font-size:17px;margin-bottom:8px}
+  .service-card p{font-size:13px;color:#666;margin-bottom:14px}
+  .badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600}
+  .badge.active{background:#dcfce7;color:#166534}
+  .badge.soon{background:#fef9c3;color:#854d0e}
+  .service-card a.cta-link{display:inline-block;margin-top:10px;padding:8px 20px;background:#2563eb;color:#fff;text-decoration:none;border-radius:8px;font-size:13px;font-weight:600;transition:background .2s}
+  .service-card a.cta-link:hover{background:#1d4ed8}
+
+  /* ── PEOPLE (teachers + staff) ── */
+  .people-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;max-width:1000px;margin:0 auto}
+  .person-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:28px 24px;display:flex;gap:16px;align-items:flex-start;transition:transform .2s,box-shadow .2s}
+  .person-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.07)}
+  .avatar{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#fff;flex-shrink:0}
+  .person-info h3{font-size:16px;margin-bottom:2px}
+  .person-info .role{font-size:13px;color:#666;margin-bottom:8px}
+  .person-info .contact{font-size:13px;color:#555;display:flex;flex-direction:column;gap:4px}
+  .person-info .contact a{color:#2563eb;text-decoration:none}
+  .person-info .contact a:hover{text-decoration:underline}
+
+  /* ── FOOTER ── */
+  .footer{background:#1e293b;color:#94a3b8;text-align:center;padding:28px 24px;font-size:13px}
+  .footer a{color:#93c5fd;text-decoration:none}
+  .footer a:hover{text-decoration:underline}
+
+  /* ── MOBILE ── */
+  @media(max-width:768px){
+    .navbar-links{display:none;position:absolute;top:60px;left:0;right:0;background:#fff;flex-direction:column;padding:16px 24px;gap:16px;border-bottom:1px solid #e5e7eb;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+    .navbar-links.open{display:flex}
+    .menu-toggle{display:block}
+    .carousel-slide{aspect-ratio:16/9}
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════ NAVBAR ═══════ -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="#home" class="navbar-brand">ICT Lab</a>
+    <button class="menu-toggle" onclick="document.querySelector('.navbar-links').classList.toggle('open')" aria-label="Menu">&#9776;</button>
+    <ul class="navbar-links">
+      <li><a href="#home" onclick="closeMenu()">Home</a></li>
+      <li><a href="#gallery" onclick="closeMenu()">Gallery</a></li>
+      <li><a href="#services" onclick="closeMenu()">Services</a></li>
+      <li><a href="#teachers" onclick="closeMenu()">Teachers</a></li>
+      <li><a href="#staff" onclick="closeMenu()">Staff</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero" id="home">
+  <h1>Cantonment Public School &amp; College<br/>ICT Lab</h1>
+  <p>Empowering students with hands-on technology experience. Explore our state-of-the-art computer lab and digital learning services.</p>
+  <a href="http://202.5.56.102:3000" class="hero-btn">Open Print App</a>
+</section>
+
+<!-- ═══════ IMAGE CAROUSEL ═══════ -->
+<section class="section" id="gallery">
+  <h2 class="section-title">Our Lab in Action</h2>
+  <p class="section-sub">A glimpse into the ICT lab facilities and learning environment.</p>
+
+  <div class="carousel">
+    <div class="carousel-track" id="carouselTrack">
+      <!-- REPLACE: swap these gradient divs with <img> tags for real photos -->
+      <div class="carousel-slide" style="background:linear-gradient(135deg,#667eea,#764ba2)">
+        Computer Lab — Workstations
+      </div>
+      <div class="carousel-slide" style="background:linear-gradient(135deg,#f093fb,#f5576c)">
+        Networking &amp; Server Section
+      </div>
+      <div class="carousel-slide" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">
+        Interactive Learning Zone
+      </div>
+    </div>
+    <button class="carousel-btn prev" onclick="moveCarousel(-1)">&#10094;</button>
+    <button class="carousel-btn next" onclick="moveCarousel(1)">&#10095;</button>
+  </div>
+  <div class="carousel-dots" id="carouselDots">
+    <span class="active" onclick="goToSlide(0)"></span>
+    <span onclick="goToSlide(1)"></span>
+    <span onclick="goToSlide(2)"></span>
+  </div>
+</section>
+
+<!-- ═══════ SERVICES ═══════ -->
+<section class="section" id="services">
+  <h2 class="section-title">Our Services</h2>
+  <p class="section-sub">Services available to students and staff of the college.</p>
+
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-icon">&#x1f5a8;&#xfe0f;</div>
+      <h3>Print Service</h3>
+      <p>Print PDF documents directly from your device to the lab printer over the network.</p>
+      <span class="badge active">Active</span>
+      <br/>
+      <a class="cta-link" href="http://202.5.56.102:3000">Open Print App</a>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">&#x1f4f6;</div>
+      <h3>Internet Access</h3>
+      <p>High-speed internet access for research and online learning.</p>
+      <span class="badge soon">Coming Soon</span>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">&#x1f527;</div>
+      <h3>Technical Support</h3>
+      <p>Hardware and software troubleshooting assistance for students.</p>
+      <span class="badge soon">Coming Soon</span>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">&#x1f4bb;</div>
+      <h3>Software Lab</h3>
+      <p>Access to licensed educational software and development tools.</p>
+      <span class="badge soon">Coming Soon</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════ TEACHERS ═══════ -->
+<section class="section" id="teachers">
+  <h2 class="section-title">Our Teachers</h2>
+  <p class="section-sub">Qualified ICT educators guiding the next generation.</p>
+
+  <div class="people-grid">
+
+    <!-- REPLACE: update name, subject, phone, email with real data -->
+    <div class="person-card">
+      <div class="avatar" style="background:#2563eb">AR</div>
+      <div class="person-info">
+        <h3>Mr. Abdul Rahman</h3>
+        <div class="role">Head of ICT Department</div>
+        <div class="contact">
+          <a href="tel:+8801710000001">&#x260e; +880 171-000-0001</a>
+          <a href="mailto:abdul.rahman@cpsc.edu.bd">&#x2709; abdul.rahman@cpsc.edu.bd</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="person-card">
+      <div class="avatar" style="background:#7c3aed">SF</div>
+      <div class="person-info">
+        <h3>Ms. Salma Fachrin</h3>
+        <div class="role">Computer Science Teacher</div>
+        <div class="contact">
+          <a href="tel:+8801810000002">&#x260e; +880 181-000-0002</a>
+          <a href="mailto:salma.fachrin@cpsc.edu.bd">&#x2709; salma.fachrin@cpsc.edu.bd</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="person-card">
+      <div class="avatar" style="background:#059669">MK</div>
+      <div class="person-info">
+        <h3>Mr. Mahmudul Karim</h3>
+        <div class="role">Networking &amp; Hardware Instructor</div>
+        <div class="contact">
+          <a href="tel:+8801910000003">&#x260e; +880 191-000-0003</a>
+          <a href="mailto:mahmudul.karim@cpsc.edu.bd">&#x2709; mahmudul.karim@cpsc.edu.bd</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════ STAFF ═══════ -->
+<section class="section" id="staff">
+  <h2 class="section-title">Lab Staff</h2>
+  <p class="section-sub">Dedicated support to keep the lab running smoothly.</p>
+
+  <div class="people-grid">
+
+    <div class="person-card">
+      <div class="avatar" style="background:#ea580c">RH</div>
+      <div class="person-info">
+        <h3>Mr. Rafiqul Hasan</h3>
+        <div class="role">Lab Technician</div>
+        <div class="contact">
+          <a href="tel:+8801610000004">&#x260e; +880 161-000-0004</a>
+          <a href="mailto:rafiqul.hasan@cpsc.edu.bd">&#x2709; rafiqul.hasan@cpsc.edu.bd</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="person-card">
+      <div class="avatar" style="background:#0891b2">NI</div>
+      <div class="person-info">
+        <h3>Mr. Nasir Uddin</h3>
+        <div class="role">Lab Assistant</div>
+        <div class="contact">
+          <a href="tel:+8801510000005">&#x260e; +880 151-000-0005</a>
+          <a href="mailto:nasir.uddin@cpsc.edu.bd">&#x2709; nasir.uddin@cpsc.edu.bd</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+  &copy; 2026 Cantonment Public School &amp; College — ICT Lab. All rights reserved.
+</footer>
+
+<!-- ═══════ JS ═══════ -->
+<script>
+  /* ── Carousel ── */
+  let currentSlide = 0;
+  const track = document.getElementById('carouselTrack');
+  const slides = track.children;
+  const dots = document.querySelectorAll('#carouselDots span');
+  const totalSlides = slides.length;
+
+  function updateCarousel() {
+    track.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
+    dots.forEach(function(d, i) { d.classList.toggle('active', i === currentSlide); });
+  }
+
+  function moveCarousel(dir) {
+    currentSlide = (currentSlide + dir + totalSlides) % totalSlides;
+    updateCarousel();
+  }
+
+  function goToSlide(i) {
+    currentSlide = i;
+    updateCarousel();
+  }
+
+  setInterval(function() { moveCarousel(1); }, 4500);
+
+  /* ── Mobile menu ── */
+  function closeMenu() {
+    document.querySelector('.navbar-links').classList.remove('open');
+  }
+</script>
+
+</body>
+</html>

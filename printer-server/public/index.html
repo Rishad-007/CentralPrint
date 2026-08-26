@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Network Print</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background: #f2f4f7;
+    margin: 0;
+    padding: 24px;
+    display: flex;
+    justify-content: center;
+  }
+  .card {
+    background: #fff;
+    max-width: 480px;
+    width: 100%;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+  h1 {
+    font-size: 20px;
+    margin: 0 0 4px;
+    color: #1a1a1a;
+  }
+  p.sub {
+    color: #666;
+    font-size: 13px;
+    margin: 0 0 20px;
+  }
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 14px 0 6px;
+    color: #333;
+  }
+  input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px dashed #bbb;
+    border-radius: 8px;
+    font-size: 13px;
+    background: #fafafa;
+  }
+  select, input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .row {
+    display: flex;
+    gap: 12px;
+  }
+  .row > div { flex: 1; }
+  button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:disabled {
+    background: #93b4f0;
+    cursor: not-allowed;
+  }
+  #status {
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    display: none;
+  }
+  #status.ok { display: block; background: #e6f7ee; color: #067647; }
+  #status.err { display: block; background: #fdecec; color: #b42318; }
+  #status.loading { display: block; background: #eef2ff; color: #3730a3; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>🖨️ Print to Office Printer</h1>
+  <p class="sub">Upload a PDF and it will print instantly on the host printer.</p>
+
+  <form id="printForm">
+    <label for="pdfFile">PDF File</label>
+    <input type="file" id="pdfFile" name="pdf" accept="application/pdf" required />
+
+    <div class="row">
+      <div>
+        <label for="copies">Copies</label>
+        <input type="number" id="copies" name="copies" value="1" min="1" max="50" />
+      </div>
+      <div>
+        <label for="paperSize">Paper Size</label>
+        <select id="paperSize" name="paperSize">
+          <option value="A4">A4</option>
+          <option value="LETTER">Letter</option>
+          <option value="LEGAL">Legal</option>
+          <option value="A5">A5</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="orientation">Orientation</label>
+        <select id="orientation" name="orientation">
+          <option value="portrait">Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </div>
+      <div>
+        <label for="colorMode">Color</label>
+        <select id="colorMode" name="colorMode">
+          <option value="color">Color</option>
+          <option value="gray">Black & White</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="submit" id="submitBtn">Print</button>
+  </form>
+
+  <div id="status"></div>
+</div>
+
+<script>
+const form = document.getElementById('printForm');
+const statusDiv = document.getElementById('status');
+const submitBtn = document.getElementById('submitBtn');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const fileInput = document.getElementById('pdfFile');
+  if (!fileInput.files.length) return;
+
+  const formData = new FormData();
+  formData.append('pdf', fileInput.files[0]);
+  formData.append('copies', document.getElementById('copies').value);
+  formData.append('paperSize', document.getElementById('paperSize').value);
+  formData.append('orientation', document.getElementById('orientation').value);
+  formData.append('colorMode', document.getElementById('colorMode').value);
+
+  submitBtn.disabled = true;
+  statusDiv.className = 'loading';
+  statusDiv.textContent = 'Sending to printer...';
+
+  try {
+    const res = await fetch('/api/print', {
+      method: 'POST',
+      body: formData
+    });
+    const data = await res.json();
+
+    if (data.ok) {
+      statusDiv.className = 'ok';
+      statusDiv.textContent = '✅ ' + data.message;
+      form.reset();
+    } else {
+      statusDiv.className = 'err';
+      statusDiv.textContent = '❌ ' + data.error;
+    }
+  } catch (err) {
+    statusDiv.className = 'err';
+    statusDiv.textContent = '❌ Could not reach the print server. Check the IP/connection.';
+  } finally {
+    submitBtn.disabled = false;
+  }
+});
+</script>
+
+</body>
+</html>
